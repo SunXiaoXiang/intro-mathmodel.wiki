@@ -9,7 +9,7 @@
 
 本章讲解的四个算法是最常用的算法，其它的一些算法虽然灵感上很创新，看起来很炫但实质效果却并没有得到太大的改善。或许运算速度有可能快一些，但从整体来看并没有比本章的这四个算法好多少。
 
-![[Pasted image 20240630154549.png]]
+![](https://github.com/SunXiaoXiang/intro-mathmodel/blob/main/img/1.png)
 
 遗传算法是 J.H.Holland 在 1975 年提出，模拟达尔文的遗传选择和自然淘汰的进化过程。这一算法被誉为智能优化算法“根源中的根源”。它被广泛应用于大规模的优化问题，例如非线性规划，离散优化，TSP 问题，VRP 问题，车间调度问题等。
 
@@ -29,7 +29,7 @@
 遗传算法借鉴了生物学的概念，首先需要对问题进行编码，通常是将函数编码为二进制代码以后，随机产生初始种群作为初始解。随后是遗传算法的核心操作之一——选择，通常选择首先要计算出个体的适应度，根据适应度不同来采取不同选择方法进行选择，常用方法有适应度比例法、期望值法、排位次法、轮盘赌法等。
 
 遗传算法基本思想
-![[Pasted image 20240630155741.png]]
+![](https://github.com/SunXiaoXiang/intro-mathmodel/blob/main/img/2.png)
 
 
 
@@ -92,7 +92,7 @@ if __name__ == "__main__":
     y_bound = (-1, 3)
     plot_3d(ax, x_bound, y_bound)
 ```
-![[Pasted image 20240630192729.png]]
+![](https://github.com/SunXiaoXiang/intro-mathmodel/blob/main/img/3.png)
 
 执行遗传算法的第一步是进行编码并初始化种群，随后评估种群适应度。而评估适应度的过程中需要对编码后的算子进行解码，因此，给出解码方法和适应度评估函数：
 
@@ -234,7 +234,7 @@ if __name__ == "__main__":
 ```
 
 上述代码在jupyter上未输出，将ax = Axes3D(fig)修改为ax = fig.add_subplot(111, projection='3d')，修改两处后，可以输出图形。
-![[Pasted image 20240630193508.png]]
+![](https://github.com/SunXiaoXiang/intro-mathmodel/blob/main/img/4.png)
 
 
 ```python
@@ -407,7 +407,7 @@ plt.show()
 ```
 
 所得到的适应度函数随迭代轮次的变化曲线如图所示：
-![[Pasted image 20240630194040.png]]
+![](https://github.com/SunXiaoXiang/intro-mathmodel/blob/main/img/5.png)
 
 <center>图9.4 遗传算法的迭代曲线</center>
 
@@ -488,7 +488,7 @@ plt.show()
 
 最终得到的 TSP 回路路径与适应度函数变化曲线如图所示：
 
-![[Pasted image 20240630194843.png]]
+![](https://github.com/SunXiaoXiang/intro-mathmodel/blob/main/img/6.png)
 
 <center>图9.5 使用遗传算法解TSP问题</center>
 
@@ -563,7 +563,7 @@ ax.legend()
 plt.show()
 ```
 
-![[Pasted image 20240630201012.png]]
+![](https://github.com/SunXiaoXiang/intro-mathmodel/blob/main/img/7.png)
 
 <center>图9.6 遗传算法解数据拟合问题</center>
 
@@ -593,7 +593,7 @@ $$ x_{i,d}^{t+1} = x_{i,d}^{t} + v_{i,d}^{t+1} \tag{5.2.2}$$
 
 粒子群算法的工作流程如图
 
-![[Pasted image 20240630201151.png]]
+![](https://github.com/SunXiaoXiang/intro-mathmodel/blob/main/img/8.png)
 
 ### 5.2.2 粒子群算法的实现
 
@@ -617,7 +617,7 @@ plt.show()
 ```
 
 输出图形如下
-![[Pasted image 20240630204534.png]]
+![](https://github.com/SunXiaoXiang/intro-mathmodel/blob/main/img/9.png)
 
 从图中可以看到函数有多个极值点，我们使用粒子群算法找到函数的全局最优点。对上述过程进行复现的完整代码如下：
 
@@ -769,7 +769,7 @@ plt.show()
 ```
 
 可以得到适应度的进化曲线如图
-![[Pasted image 20240630204953.png]]
+![](https://github.com/SunXiaoXiang/intro-mathmodel/blob/main/img/10.png)
 
 
 同样的，在 sko 中有 `PSO` 方法提供了粒子群算法的接口。例如，下面两个例子都可以使用 `PSO` 接口进行求解。
@@ -841,7 +841,7 @@ plt.show()
 
 蚁群算法的流程如图
 
-![[Pasted image 20240630213225.png]]
+![](https://github.com/SunXiaoXiang/intro-mathmodel/blob/main/img/11.png)
 
 ### 5.3.2 蚁群算法的实现
 
@@ -991,7 +991,7 @@ $$ P = \exp\left(-\frac{E_{new} - E_{old}}{T}\right) \tag{5.4.1}$$
 直接使用 Metropolis 算法可能会导致寻优速度太慢，以至于无法实际使用，为了确保在有限的时间收敛，必须设定控制算法收敛的参数，在上面的公式中，可以调节的参数就是 $T$，$T$ 如果过大，就会导致退火太快，达到局部最优值就会结束迭代，如果取值较小，则计算时间会增加，实际应用中采用退火温度表，在退火初期采用较大的 $T$ 值，随着退火的进行，逐步降低。
 
 模拟退火的过程如图
-![[Pasted image 20240630214718.png]]
+![](https://github.com/SunXiaoXiang/intro-mathmodel/blob/main/img/12.png)
 
 > 注意：速度上模拟退火和粒子群都很快，但模拟退火略快一些，比遗传更快，蚁群的速度是最慢的。但粒子群求解大规模函数极值的时候容易碰到边界陷入的情况。模拟退火则相对比较稳定一些。
 
@@ -1116,7 +1116,7 @@ plt.show()
 
 得到结果如图
 
-![[Pasted image 20240630215602.png]]
+![](https://github.com/SunXiaoXiang/intro-mathmodel/blob/main/img/13.png)
 ## 使用scikit-opt实现智能优化
 
 智能优化算法受到人类智能、生物群体社会性或自然现象规律的启发，主要包括以下几种类型：
@@ -1225,7 +1225,7 @@ Y_history.min(axis=1).cummin().plot(kind='line')
 plt.show()
 ```
 
-![[Pasted image 20240630222841.png]]
+![](https://github.com/SunXiaoXiang/intro-mathmodel/blob/main/img/14.png)
 
 #### 5.5.2.3 粒子群算法
 **例 9.12** 解下面的优化问题：
@@ -1335,7 +1335,7 @@ plt.tight_layout()
 plt.show()
 ```
 
-![[Pasted image 20240630225413.png]]
+![](https://github.com/SunXiaoXiang/intro-mathmodel/blob/main/img/15.png)
 
 <center>图9.19 优化结果</center>
 
