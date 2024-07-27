@@ -434,7 +434,7 @@ for i, location in enumerate(locations):
     print(f"{location:<16} {scores[i][0]:<8.4f} {scores[i][1]:<8.4f} {scores[i][2]:<8.4f} {scores[i][3]:<8.4f} {total_scores[i]:<8.4f}")
 ```
 
-![[Pasted image 20240727002123.png]]
+![](https://github.com/SunXiaoXiang/intro-mathmodel/blob/main/img/7/04.png)
 
 将权重向量与相应的变量进行对应。权重向量 `[0.09546368, 0.55958606, 0.24948658, 0.09546368]` 对应于变量 `[pH*, DO, CODMn, NH3-N]`。
 
@@ -481,7 +481,7 @@ else:
 2. 构建准则层到方案层的成对比较矩阵 `pH*_matrix`。
 3. 计算 pH* 准则下的方案权重向量。
 
-![[Pasted image 20240728013300.png]]
+![](https://github.com/SunXiaoXiang/intro-mathmodel/blob/main/img/7/05.png)
 执行结果和教程结果不一致，应该是构建的比较矩阵不一致导致。依次完成剩余的3个矩阵构建和计算，就可以继续教程的内容了。
 
 以下是将权重向量进行排布，**4个权重向量的排布**
@@ -500,7 +500,7 @@ else:
 
 现在想要比较三种草类植物(Dandelions, Hogweed, Scotch Broom)是否在美国构成物种入侵。从A1：生态因素、A2：有益因素、A3：入侵因素三个角度考虑。A1包括五个二级指标：P1：生长速度、P2：竞争能力、P3：生态位占用、P4：生态系统适应性、P5：扩散能力，A2包括三个二级指标：P6：食用价值、P7：药用价值、P8：经济价值，A3包括两个二级指标：P9：扩散历史、P10：入侵地区。请通过层次分析法对三种植物的入侵能力进行综合评价。
 
-![[Pasted image 20240727101108.png]]
+![](https://github.com/SunXiaoXiang/intro-mathmodel/blob/main/img/7/06.png)
 
 接下来我们分析需要构建的矩阵数量。首先，目标层到一级指标层有一个3_3的矩阵；A1到下属的五个二级指标有一个5_5的矩阵，A2就有一个3_3的矩阵，A3有一个2_2的矩阵。十个二级指标对应三个比较对象，也就出现了10个3*3的矩阵。通过调用前面的AHP函数就可以构造层级分析表。
 
@@ -680,7 +680,7 @@ else:
     print("计算结果不一致")
 ```
 
-![[Pasted image 20240728013825.png]]
+![](https://github.com/SunXiaoXiang/intro-mathmodel/blob/main/img/7/07.png)
 代码输出的权重: [0.61236579 0.00478529 0.06085327 0.22841414 0.0426655  0.05091602] 和教程不一致。
 
 ## 7.3 TOPSIS分析法
@@ -691,7 +691,7 @@ TOPSIS评价法是有限方案多目标决策分析中常用的一种科学方�
 
 我们要比较各个方案的好坏，但是每个方案都有很多不同的指标，比如经济、环境、社会等等。如果我们直接比较这些指标，可能会很复杂，而且也容易受到不同指标单位和量纲的影响。层次分析法里面我们用成对比较矩阵主观地消除量纲影响，熵权法里面我们用熵值和正向化消除了量纲影响，还有什么办法嘞？在TOPSIS分析法中，我们通过计算每个方案离理想解和负理想解的距离来判断优劣。理想解是最佳方案，各项指标最优；负理想解是最差方案，各项指标最差。这种方法就像“近朱者赤近墨者黑”，离最好的方案越近，表现就越优秀，离最差的方案越远，表现就越差。简化多个指标问题为距离问题，如图所示。
 
-![[Pasted image 20240727110203.png]]
+![](https://github.com/SunXiaoXiang/intro-mathmodel/blob/main/img/7/08.png)
 
 对于距离，有多种方式可以衡量它。包括最常用的欧几里得距离、曼哈顿距离、余弦距离等多种计算方式，它们的计算方法如下： $$ {Euclidean \left( x,y \left) =\sqrt{{{\mathop{ \sum }\limits_{{i=1}}^{{n}}{ \left( x\mathop{{}}\nolimits_{{i}}-y\mathop{{}}\nolimits_{{i}} \left) \mathop{{}}\nolimits^{{2}}\right. \right. }}}}\right. \right. }$$
 
@@ -810,7 +810,7 @@ $$ C_i = \frac{S_i^-}{S_i^* + S_i^-} $$
 TOPSIS法通过计算各备选方案与理想解和负理想解的距离，以及相对接近度，来评估各方案的相对优劣，并进行排序。该方法在多属性决策分析中具有广泛应用。
 
 TOPSIS分析的流程图
-![[Pasted image 20240727230344.png]]
+![](https://github.com/SunXiaoXiang/intro-mathmodel/blob/main/img/7/09.png)
 ### 7.3.2 改进的TOPSIS分析法
 
 在经典TOPSIS方法中，计算欧几里得距离时，不同指标的差的平方会被直接相加。然而，考虑到不同指标在评价体系中的重要性可能存在差异，因此在计算距离时应对各个指标赋予相应的权重。权重的确定可以通过熵权法或层次分析法来实现。通常在解决TOPSIS问题时，我们会处理大量的数据，因此，权重可以通过数据驱动的熵权法来获得。
@@ -926,7 +926,7 @@ NH3-N  0.097907
 
 表5.7 常见隶属度的计算模式
 
-![[Pasted image 20240727231819.png]]
+![](https://github.com/SunXiaoXiang/intro-mathmodel/blob/main/img/7/10.png)
 
 对每个指标去计算隶属度可以得到一个隶属度矩阵，再将隶属度矩阵与指标权重相乘能够得到总的隶属度向量。最后，根据不同的隶属度给出评分即可获得对象的总体评分。例如，对于李克特五级量表{很差，差，中等，好，很好}，分别给出{100,80,60,30,0}五个等级的评分，与最终隶属度向量数乘可以得到最终评分值。
 
@@ -939,7 +939,7 @@ NH3-N  0.097907
 **例7.4** 假设以企业组织和管理水平评价为例，用模糊综合评价方法给出定量评价。这是专家（或其他统计方式）对评价打分表投票表决结果统计数据，简单的说就是对需要评价的因素（指标）给出主管或客观的“优、良、一般、较差、非常差”评价。
 
 有关数据如下图所示：
-![[Pasted image 20240727234211.png]]
+![](https://github.com/SunXiaoXiang/intro-mathmodel/blob/main/img/7/11.png)
 
 这个地方模糊隶属度矩阵已经有了，所以我们要确定权向量w和得分向量p。得分向量可以自己定义，例如$p=[1,0.8,0.6,0.4,0.2]$。权重向量构建可以参考层次分析法，大家可以构建层次模型图，然后通过AHP得到权重。这里我给出目标层到第一准则层和第一准则层到第二准则层的成对比较矩阵方案。
 
@@ -1104,11 +1104,11 @@ RSR 的分布是指用概率单位$Probit$表达的值特定的累计频率 。�
 
 > 这一部分的目的是将数据按照秩的各种情况, 映射到正态分布曲线上, 结合正态分布的相关划分方法进行分档
 
-![[Pasted image 20240728001829.png]]
+![](https://github.com/SunXiaoXiang/intro-mathmodel/blob/main/img/7/12.png)
 
 ### 7.6.2 秩和比分析法案例
 
-![[Pasted image 20240728000912.png]]
+![](https://github.com/SunXiaoXiang/intro-mathmodel/blob/main/img/7/13.png)
 
 ```python
 import pandas as pd
@@ -1185,9 +1185,9 @@ rsr(data)
 ```
 
 
-![[Pasted image 20240728000143.png]]
+![](https://github.com/SunXiaoXiang/intro-mathmodel/blob/main/img/7/14.png)
 这个警告信息来自于统计测试中的峰度检验（kurtosistest），它指出峰度检验通常只对样本量大于等于20的数据有效，而当前数据样本量仅为8。尽管如此，代码仍然继续执行，可能会产生不太可靠的结果。
-![[Pasted image 20240728000306.png]]
+![](https://github.com/SunXiaoXiang/intro-mathmodel/blob/main/img/7/15.png)
 
 执行结果和教程一致。
 
@@ -1197,7 +1197,7 @@ rsr(data)
 
 另外，即使不去减少列数，削弱相关性也是很重要的操作。例如，我们看下面这张图：
 
-![[Pasted image 20240728002013.png]]
+![](https://github.com/SunXiaoXiang/intro-mathmodel/blob/main/img/7/16.png)
 
 通过变换将其修正到正交基下的椭圆，后续的处理就比斜着的椭圆更好处理了。所以，哪怕变量个数不会减少，削弱相关性的操作仍然是很重要的。
 
@@ -1255,7 +1255,7 @@ plt.scatter(green_x, green_y, c='g', marker='.')
 plt.show()
 ```
 
-![[Pasted image 20240728002248.png]]
+![](https://github.com/SunXiaoXiang/intro-mathmodel/blob/main/img/7/17.png)
 
 这里参数中PCA的参数设置有两种方法：如果n_components为整数，说明希望取到几个主成分；如果为小数，则说明希望保留多少的信息量，也就是取前几个特征值它们的和能够超过参数给定的阈值。
 
@@ -1343,7 +1343,7 @@ plt.legend()
 plt.show()
 ```
 
-![[Pasted image 20240728003551.png]]
+![](https://github.com/SunXiaoXiang/intro-mathmodel/blob/main/img/7/18.png)
 
 散点图和调用 `sklearn.decomposition` 中的 `PCA` 类来进行降维。两次图形并不一致。
 
@@ -1544,7 +1544,7 @@ for i in range(n_factors):
 
 给出的载荷矩阵如下：
 
-![[Pasted image 20240728010204.png]]
+![](https://github.com/SunXiaoXiang/intro-mathmodel/blob/main/img/7/19.png)
 
 我们可以看到，三列因子的累计解释率能到0.9以上，说明非常好。而这三列根据颜色的对应关系，可以看到第一列对应了小学、初中、高中，我们可以命名为基础教育；第二列对应职高、中专、大专，可以命名为职业教育；第三列对应普通高校和本科，可以命名为高等教育。可解释性确实是非常强，并且这样我们就构成了一个指标体系的对应关系。
 
@@ -1867,7 +1867,7 @@ rs = dea.fit()
 print(rs)
 ```
 
-![[Pasted image 20240728011559.png]]
+![](https://github.com/SunXiaoXiang/intro-mathmodel/blob/main/img/7/20.png)
 
 从结果上来看，这些样本中有多个样本的投入产出比能达到1，说明它们的效率是比较高的。而对于没有达到1的样本，则需要进一步分析它们的规模报酬是哪一种类型。
 
