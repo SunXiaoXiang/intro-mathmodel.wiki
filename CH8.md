@@ -120,7 +120,7 @@ plt.legend()
 plt.show()
 ```
 
-![[Pasted image 20240729170017.png]]
+![](https://github.com/SunXiaoXiang/intro-mathmodel/blob/main/img/8/01.png)
 
 
 ```python
@@ -150,7 +150,7 @@ plt.suptitle('Seasonal Decomposition')
 plt.show()
 ```
 
-![[Pasted image 20240730165154.png]]
+![](https://github.com/SunXiaoXiang/intro-mathmodel/blob/main/img/8/02.png)
 
 比较教材在 Seasonal Decomposition 部分显示有问题
 1. 标题重叠
@@ -211,7 +211,7 @@ plt.show()
 
 ```
 
-![[Pasted image 20240730171224.png]]
+![](https://github.com/SunXiaoXiang/intro-mathmodel/blob/main/img/8/03.png)
 
 上述代码在openai中被优化成如下形势，还是觉得上述代码更佳。
 
@@ -278,7 +278,7 @@ plt.tight_layout()
 plt.show()
 ```
 
-![[Pasted image 20240730172002.png]]
+![](https://github.com/SunXiaoXiang/intro-mathmodel/blob/main/img/8/04.png)
 
 ## 8.2 移动平均法与指数平滑法 
 
@@ -351,7 +351,7 @@ plt.legend()  # 显示图例
 plt.show()  # 显示图形
 ```
 
-![[Pasted image 20240730232510.png]]
+![](https://github.com/SunXiaoXiang/intro-mathmodel/blob/main/img/8/05.png)
 
 ### 8.2.2 指数平滑法
 
@@ -438,7 +438,7 @@ print(d)
 
 从图7.3中可以发现，当修正幅度逐渐增大的情况下新的平滑序列越接近原始序列。与前面移动平均一样，为了对原始序列进行平滑分析其大体的趋势线可以不断调节修正幅度。
 
-![[Pasted image 20240731000747.png]]
+![](https://github.com/SunXiaoXiang/intro-mathmodel/blob/main/img/8/06.png)
 
 
 与教程代码不同之处
@@ -677,7 +677,7 @@ plt.plot(range(1,11),history_data)
 plt.show()
 ```
 
-![[Pasted image 20240731003849.png]]
+![](https://github.com/SunXiaoXiang/intro-mathmodel/blob/main/img/8/07.png)
 
 预测值相对于真实值的波动更加光滑。但从短期序列的预测情况而言，灰色预测方法的拟合程度还是相对比较高的。
 
@@ -752,7 +752,7 @@ print(' x4,x5,x6,x7 与 x1之间的灰色关联度分别为：')
 print(xishu)
 ```
 
-![[Pasted image 20240731005233.png]]
+![](https://github.com/SunXiaoXiang/intro-mathmodel/blob/main/img/8/08.png)
 
 上述代码在mac上运行正常，教程代码应该是在win上运行的。
 属性x4-x7与x1之间的灰色关联系数分别为0.95294652 0.92674346 0.9004367 0.80079348，相比于后面会讲到的皮尔逊相关系数，灰色关联分析更适合时间序列的关联分析探究。
@@ -949,7 +949,7 @@ print(alpha)
 print("\nTotal Probability of Observations:", total_prob)
 ```
 
-![[Pasted image 20240731011027.png]]
+![](https://github.com/SunXiaoXiang/intro-mathmodel/blob/main/img/8/09.png)
 
 #### 2、解码问题
 
@@ -1020,7 +1020,7 @@ result = viterbi(observations,
 print(result)
 ```
 
-![[Pasted image 20240731011103.png]]
+![](https://github.com/SunXiaoXiang/intro-mathmodel/blob/main/img/8/10.png)
 
 #### 3、学习问题
 
@@ -1092,7 +1092,7 @@ model = train_hmm_model(obs_data, n_components)
 print_model_parameters(model)
 ```
 
-![[Pasted image 20240731011619.png]]
+![](https://github.com/SunXiaoXiang/intro-mathmodel/blob/main/img/8/11.png)
 
 深入理解隐马尔可夫模型（HMM）处理的三种经典问题——评估问题、解码问题和学习问题，可以将通过一个完整的示例来展示这些问题的应用和解决方案。如有一个简单的天气模型，其中的状态（隐藏状态）包括晴天（Sunny）和雨天（Rainy），观测（可见状态）包括人们的三种活动：散步（Walk）、购物（Shop）和清洁（Clean）。可以使用HMM来处理评估问题、解码问题和学习问题。
 
@@ -1152,7 +1152,7 @@ print("Transition probabilities:", model.transmat_)
 print("Emission probabilities:", model.emissionprob_)
 ```
 
-![[Pasted image 20240731011935.png]]
+![](https://github.com/SunXiaoXiang/intro-mathmodel/blob/main/img/8/12.png)
 
 
 ### 8.6.3 条件随机场
